@@ -9,6 +9,7 @@ const categoryColors: Record<Category, string> = {
   Tech: "bg-[#1a2d4a] text-white",
   Finance: "bg-[#2d4a1a] text-white",
   Agriculture: "bg-[#3a2a00] text-white",
+  "Success Story": "bg-[#b40000] text-white",
 };
 
 interface CategoryBadgeProps {

@@ -5,10 +5,8 @@ const sections = [
   {
     title: "Rubriques",
     links: [
-      { href: "/actualite", label: "Actualité" },
+      { href: "/entrepreneur", label: "Entrepreneur" },
       { href: "/opportunites", label: "Opportunités" },
-      { href: "/evenements", label: "Événements" },
-      { href: "/portraits", label: "Portraits" },
       { href: "/agenda", label: "Agenda" },
     ],
   },
@@ -38,18 +36,18 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <Logo variant="light" size="md" />
-            <p className="mt-4 text-white/60 text-sm leading-relaxed">
-              Le média de référence de l&apos;entrepreneuriat malien. Actualités, opportunités,
-              portraits et événements pour la communauté des entrepreneurs du Mali.
+            <p className="mt-4 text-white/50 text-sm leading-relaxed">
+              Le média de référence de l&apos;entrepreneuriat malien. Portraits, opportunités et
+              agenda pour la communauté des entrepreneurs du Mali.
             </p>
-            <div className="flex gap-3 mt-5">
-              {["Twitter / X", "LinkedIn", "Instagram"].map((social) => (
+            <div className="flex gap-2 mt-5">
+              {["X", "LinkedIn", "Instagram"].map((social) => (
                 <a
                   key={social}
                   href="#"
-                  className="text-xs text-white/40 hover:text-white transition-colors border border-white/20 px-2 py-1"
+                  className="text-xs text-white/40 hover:text-white transition-colors border border-white/10 px-3 py-1.5 hover:border-white/40"
                 >
-                  {social.split(" ")[0]}
+                  {social}
                 </a>
               ))}
             </div>
@@ -58,15 +56,15 @@ export default function Footer() {
           {/* Nav sections */}
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="text-xs font-black uppercase tracking-widest text-[#b40000] mb-4">
+              <h3 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#b40000] mb-4">
                 {section.title}
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {section.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/60 hover:text-white transition-colors"
+                      className="text-sm text-white/50 hover:text-white transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -82,9 +80,9 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div className="flex-1">
               <p className="font-black uppercase text-sm tracking-wide">
-                La newsletter entrepreneuriat Mali
+                La newsletter tiakeda<span className="text-[#b40000]">.</span>
               </p>
-              <p className="text-white/50 text-xs mt-1">
+              <p className="text-white/40 text-xs mt-1">
                 Chaque lundi, l&apos;essentiel de l&apos;écosystème dans votre boite mail.
               </p>
             </div>
@@ -92,11 +90,11 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="votre@email.com"
-                className="bg-white/10 border border-white/20 text-white placeholder-white/40 px-4 py-2 text-sm flex-1 sm:w-56 focus:outline-none focus:border-[#b40000]"
+                className="bg-white/5 border border-white/10 text-white placeholder-white/30 px-4 py-2.5 text-sm flex-1 sm:w-56 focus:outline-none focus:border-[#b40000]"
               />
               <button
                 type="submit"
-                className="bg-[#b40000] text-white text-sm font-bold uppercase px-5 py-2 hover:bg-[#8a0000] transition-colors whitespace-nowrap"
+                className="bg-[#b40000] text-white text-xs font-black uppercase px-5 py-2.5 hover:bg-[#8a0000] transition-colors whitespace-nowrap tracking-wide"
               >
                 S&apos;inscrire
               </button>
@@ -106,10 +104,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p className="text-white/40 text-xs">
-            © {new Date().getFullYear()} tiakeda. Tous droits réservés.
+          <p className="text-white/30 text-xs">
+            © {new Date().getFullYear()} tiakeda<span className="text-[#b40000]">.</span> Tous droits réservés.
           </p>
-          <p className="text-white/30 text-xs">Bamako, Mali</p>
+          <p className="text-white/20 text-xs">Bamako, Mali</p>
         </div>
       </div>
     </footer>

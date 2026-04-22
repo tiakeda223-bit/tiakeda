@@ -6,7 +6,8 @@ export type Category =
   | "Agenda"
   | "Tech"
   | "Finance"
-  | "Agriculture";
+  | "Agriculture"
+  | "Success Story";
 
 export interface Article {
   id: string;
@@ -42,15 +43,15 @@ export interface Opportunity {
 }
 
 export const featuredArticle: Article = {
-  id: "1",
-  title: "L'essor des fintechs maliennes : comment la tech révolutionne l'accès aux services financiers",
+  id: "featured-1",
+  title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
   excerpt:
-    "De Bamako à Kayes, une nouvelle génération d'entrepreneurs maliens repense l'accès aux services financiers grâce aux technologies mobiles. Rencontre avec les pionniers d'une révolution silencieuse.",
-  category: "Actualité",
-  author: "Aminata Coulibaly",
+    "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient. Portrait d'un entrepreneur visionnaire qui révolutionne le petit commerce de Bamako à Mopti.",
+  category: "Portraits",
+  author: "Fatoumata Keita",
   date: "4 avril 2026",
-  readTime: "8 min",
-  slug: "essor-fintechs-maliennes",
+  readTime: "10 min",
+  slug: "portrait-adama-coulibaly-digitashop",
   featured: true,
   bgColor: "#1a1a1a",
 };
@@ -118,15 +119,15 @@ export const articles: Article[] = [
   },
 ];
 
-export const portraits: Article[] = [
+export const entrepreneurs: Article[] = [
   {
     id: "p1",
     title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
     excerpt:
-      "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient. Portrait d'un entrepreneur visionnaire.",
+      "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient.",
     category: "Portraits",
     author: "Fatoumata Keita",
-    date: "2 avril 2026",
+    date: "4 avril 2026",
     readTime: "10 min",
     slug: "portrait-adama-coulibaly-digitashop",
     bgColor: "#b40000",
@@ -135,7 +136,7 @@ export const portraits: Article[] = [
     id: "p2",
     title: "Mariam Diallo : fondatrice de BioMali, la cosmétique naturelle à l'assaut de l'Afrique",
     excerpt:
-      "Avec des ingrédients locaux et un e-commerce soigné, Mariam exporte ses produits dans 12 pays africains. Elle nous parle de son parcours et de ses ambitions.",
+      "Avec des ingrédients locaux et un e-commerce soigné, Mariam exporte ses produits dans 12 pays africains.",
     category: "Portraits",
     author: "Moussa Diarra",
     date: "28 mars 2026",
@@ -145,9 +146,9 @@ export const portraits: Article[] = [
   },
   {
     id: "p3",
-    title: "Cheick Bah : l'ingénieur qui electrifie les villages ruraux avec le solaire",
+    title: "Cheick Bah : l'ingénieur qui électrifie les villages ruraux avec le solaire",
     excerpt:
-      "Fondateur de SoleilMali, Cheick Bah a équipé plus de 300 villages en énergie solaire. Rencontre avec un entrepreneur à impact qui change des vies.",
+      "Fondateur de SoleilMali, Cheick Bah a équipé plus de 300 villages en énergie solaire. Rencontre avec un entrepreneur à impact.",
     category: "Portraits",
     author: "Salif Kanté",
     date: "25 mars 2026",
@@ -155,7 +156,69 @@ export const portraits: Article[] = [
     slug: "portrait-cheick-bah-soleilmali",
     bgColor: "#1a3a1a",
   },
+  {
+    id: "p4",
+    title: "Fatoumata Traoré : bâtir le Harvard malien, une école à la fois",
+    excerpt:
+      "Fondatrice d'EduMali, Fatoumata a créé un réseau de 45 écoles privées abordables dans les zones rurales. Sa vision : l'excellence pour tous.",
+    category: "Success Story",
+    author: "Aminata Coulibaly",
+    date: "20 mars 2026",
+    readTime: "11 min",
+    slug: "success-story-fatoumata-traore-edumali",
+    bgColor: "#2d1a4a",
+  },
+  {
+    id: "p5",
+    title: "Bakary Koné : le roi de la logistique qui connecte le Mali à l'Afrique de l'Ouest",
+    excerpt:
+      "Parti d'un seul camion en 2018, Bakary dirige aujourd'hui KoneTrans, une flotte de 120 véhicules qui sillonnent 8 pays de la sous-région.",
+    category: "Success Story",
+    author: "Oumar Sissoko",
+    date: "15 mars 2026",
+    readTime: "8 min",
+    slug: "success-story-bakary-kone-konetrans",
+    bgColor: "#1a2d1a",
+  },
+  {
+    id: "p6",
+    title: "Aissata Maïga : comment elle a transformé le mil en or pour les agricultrices du Sahel",
+    excerpt:
+      "Fondatrice de SahelGrain, Aissata a créé une chaîne de valeur complète autour des céréales locales. 2 000 agricultrices bénéficient de son réseau.",
+    category: "Portraits",
+    author: "Fatoumata Keita",
+    date: "10 mars 2026",
+    readTime: "9 min",
+    slug: "portrait-aissata-maiga-sahelgrain",
+    bgColor: "#4a3000",
+  },
+  {
+    id: "p7",
+    title: "Oumar Coulibaly : soigner le Mali à distance grâce à la télémédecine",
+    excerpt:
+      "Son application DiagnoMali met en relation patients ruraux et médecins spécialisés en quelques clics. 50 000 consultations réalisées en deux ans.",
+    category: "Success Story",
+    author: "Moussa Diarra",
+    date: "5 mars 2026",
+    readTime: "10 min",
+    slug: "success-story-oumar-coulibaly-diagnomali",
+    bgColor: "#001a3a",
+  },
+  {
+    id: "p8",
+    title: "Djénéba Sanogo : de Sikasso au monde, l'empire de la mangue malienne",
+    excerpt:
+      "Partie de rien avec un camion frigorifique, Djénéba exporte aujourd'hui ses mangues dans 15 pays. Un parcours de détermination et d'innovation.",
+    category: "Success Story",
+    author: "Salif Kanté",
+    date: "28 févr. 2026",
+    readTime: "12 min",
+    slug: "success-story-djeneba-sanogo-mangues",
+    bgColor: "#3a1a00",
+  },
 ];
+
+export const portraits = entrepreneurs;
 
 export const opportunities: Opportunity[] = [
   {
@@ -207,6 +270,16 @@ export const opportunities: Opportunity[] = [
       "Le FAPE lance un appel à projets pour des PME maliennes dans les secteurs productifs. Financements de 2 à 50 millions FCFA disponibles.",
     amount: "2 – 50 M FCFA",
   },
+  {
+    id: "o6",
+    title: "Programme MasterCard Foundation – Emploi jeunes",
+    organization: "MasterCard Foundation",
+    deadline: "5 juin 2026",
+    type: "Programme",
+    description:
+      "Subventions et accompagnement pour les entreprises qui créent des emplois dignes pour les jeunes maliens de moins de 35 ans.",
+    amount: "25 M FCFA",
+  },
 ];
 
 export const events: Event[] = [
@@ -245,5 +318,23 @@ export const events: Event[] = [
     type: "Salon",
     description:
       "Le plus grand salon dédié à l'agribusiness malien. Exposition, networking et conférences sur les innovations agricoles.",
+  },
+  {
+    id: "e5",
+    title: "Masterclass Pitch & Fundraising",
+    date: "22 mai 2026",
+    location: "Bamako, Hub Kati",
+    type: "Masterclass",
+    description:
+      "Apprenez à pitcher votre startup devant des investisseurs. Coaches expérimentés et session de pitching en conditions réelles.",
+  },
+  {
+    id: "e6",
+    title: "Women Entrepreneurs Summit Mali",
+    date: "3 juin 2026",
+    location: "Bamako, Radisson Blu",
+    type: "Conférence",
+    description:
+      "Le sommet annuel des femmes entrepreneures maliennes. Panels, networking et remise des prix Women Leaders.",
   },
 ];
