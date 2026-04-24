@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { socialLinks } from "@/lib/data";
 
 const sections = [
   {
@@ -15,7 +16,6 @@ const sections = [
     links: [
       { href: "/about", label: "Qui sommes-nous" },
       { href: "/contact", label: "Contact" },
-      { href: "/publier", label: "Publier un article" },
       { href: "/partenaires", label: "Partenaires" },
     ],
   },
@@ -31,6 +31,35 @@ const sections = [
 export default function Footer() {
   return (
     <footer className="bg-[#222222] text-white mt-auto">
+      {/* Community strip */}
+      <div className="bg-[#1a1a1a] border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <div className="text-center md:text-left">
+              <p className="font-black text-white uppercase text-sm tracking-widest">
+                Rejoindre la communauté
+              </p>
+              <p className="text-white/40 text-xs mt-1">
+                Suivez tiakeda. sur les réseaux sociaux pour ne rien manquer
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 md:ml-auto justify-center">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.short}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-black uppercase tracking-widest text-white/60 border border-white/20 px-4 py-2 hover:bg-[#b40000] hover:border-[#b40000] hover:text-white transition-all"
+                >
+                  {s.short}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           {/* Brand */}
@@ -40,14 +69,16 @@ export default function Footer() {
               Le média de référence de l&apos;entrepreneuriat malien. Portraits, opportunités et
               agenda pour la communauté des entrepreneurs du Mali.
             </p>
-            <div className="flex gap-2 mt-5">
-              {["X", "LinkedIn", "Instagram"].map((social) => (
+            <div className="flex flex-wrap gap-2 mt-5">
+              {socialLinks.map((s) => (
                 <a
-                  key={social}
-                  href="#"
-                  className="text-xs text-white/40 hover:text-white transition-colors border border-white/10 px-3 py-1.5 hover:border-white/40"
+                  key={s.short}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] text-white/40 hover:text-white transition-colors border border-white/10 px-2.5 py-1 hover:border-white/30"
                 >
-                  {social}
+                  {s.short}
                 </a>
               ))}
             </div>
@@ -73,33 +104,6 @@ export default function Footer() {
               </ul>
             </div>
           ))}
-        </div>
-
-        {/* Newsletter strip */}
-        <div className="border-t border-white/10 pt-8 mb-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="flex-1">
-              <p className="font-black uppercase text-sm tracking-wide">
-                La newsletter tiakeda<span className="text-[#b40000]">.</span>
-              </p>
-              <p className="text-white/40 text-xs mt-1">
-                Chaque lundi, l&apos;essentiel de l&apos;écosystème dans votre boite mail.
-              </p>
-            </div>
-            <form className="flex gap-0 w-full sm:w-auto">
-              <input
-                type="email"
-                placeholder="votre@email.com"
-                className="bg-white/5 border border-white/10 text-white placeholder-white/30 px-4 py-2.5 text-sm flex-1 sm:w-56 focus:outline-none focus:border-[#b40000]"
-              />
-              <button
-                type="submit"
-                className="bg-[#b40000] text-white text-xs font-black uppercase px-5 py-2.5 hover:bg-[#8a0000] transition-colors whitespace-nowrap tracking-wide"
-              >
-                S&apos;inscrire
-              </button>
-            </form>
-          </div>
         </div>
 
         {/* Bottom bar */}

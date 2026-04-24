@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import ReadingProgress from "@/components/ReadingProgress";
 import CategoryBadge from "@/components/CategoryBadge";
 import ArticleCard from "@/components/ArticleCard";
 import { articles, featuredArticle, entrepreneurs } from "@/lib/data";
@@ -12,30 +14,34 @@ export function generateStaticParams() {
 
 export default function ArticlePage({ params }: { params: { slug: string } }) {
   const article = allArticles.find((a) => a.slug === params.slug) || allArticles[0];
-  const isEntrepreneur = article.category === "Portraits" || article.category === "Success Story";
+  const isEntrepreneur = article.category === "Entrepreneur" || article.category === "Success Story";
   const related = allArticles
-    .filter((a) => a.id !== article.id && (a.category === article.category || isEntrepreneur))
+    .filter((a) => a.id !== article.id && a.category === article.category)
     .slice(0, 3);
 
   return (
     <>
+      <ReadingProgress />
       <Header />
       <main className="flex-1">
         {/* Article hero */}
-        <div className="w-full py-20 md:py-28" style={{ backgroundColor: article.bgColor }}>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="w-full py-20 md:py-28 relative" style={{ backgroundColor: article.bgColor }}>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
             {isEntrepreneur && (
               <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.3em] mb-3">
-                {article.category === "Success Story" ? "Success Story" : "Portrait"}
+                {article.category === "Success Story" ? "Success Story" : "Portrait entrepreneur"}
               </p>
             )}
             <CategoryBadge category={article.category} className="mb-4" />
-            <h1 className="text-white font-black text-3xl sm:text-4xl md:text-5xl leading-tight">
+            <h1 className="text-white font-black text-3xl sm:text-4xl md:text-5xl leading-tight animate-fadeInUp">
               {article.title}
             </h1>
-            <p className="text-white/70 mt-4 text-lg leading-relaxed">{article.excerpt}</p>
-            <div className="flex items-center gap-3 mt-6">
-              <div className="w-8 h-8 bg-[#b40000] flex items-center justify-center">
+            <p className="text-white/70 mt-4 text-lg leading-relaxed animate-fadeInUp delay-100">
+              {article.excerpt}
+            </p>
+            <div className="flex items-center gap-3 mt-6 animate-fadeInUp delay-200">
+              <div className="w-8 h-8 bg-[#b40000] flex items-center justify-center shrink-0">
                 <span className="text-white font-black text-xs">
                   {article.author.charAt(0)}
                 </span>
@@ -94,39 +100,45 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                   Partager cet article
                 </p>
                 <div className="flex flex-col gap-2">
-                  {["Twitter / X", "LinkedIn", "WhatsApp"].map((s) => (
+                  {[
+                    { label: "X (Twitter)", href: `https://x.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent("https://tiakeda.ml/articles/" + article.slug)}` },
+                    { label: "LinkedIn", href: `https://linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://tiakeda.ml/articles/" + article.slug)}` },
+                    { label: "WhatsApp", href: `https://wa.me/?text=${encodeURIComponent(article.title + " — https://tiakeda.ml/articles/" + article.slug)}` },
+                  ].map((s) => (
                     <a
-                      key={s}
-                      href="#"
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-xs font-bold text-[#222222] border border-[#222222] px-3 py-2 hover:bg-[#222222] hover:text-white transition-colors text-center"
                     >
-                      {s}
+                      {s.label} →
                     </a>
                   ))}
                 </div>
               </div>
 
-              {/* Newsletter */}
+              {/* Community */}
               <div className="bg-[#b40000] p-5">
                 <h3 className="text-white font-black uppercase mb-2 text-sm">
-                  La newsletter tiakeda.
+                  Rejoindre la communauté
                 </h3>
-                <p className="text-white/70 text-sm mb-3">
-                  Chaque lundi, l&apos;essentiel dans votre boite mail.
+                <p className="text-white/70 text-sm mb-4 leading-relaxed">
+                  Suivez tiakeda. sur les réseaux sociaux pour ne rien manquer.
                 </p>
-                <form className="flex flex-col gap-2">
-                  <input
-                    type="email"
-                    placeholder="votre@email.com"
-                    className="bg-white/10 border border-white/30 text-white placeholder-white/50 px-3 py-2 text-sm focus:outline-none focus:border-white"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-white text-[#b40000] text-xs font-black uppercase py-2.5 hover:bg-[#f6f4f0] transition-colors tracking-wide"
-                  >
-                    S&apos;abonner
-                  </button>
-                </form>
+                <div className="flex flex-wrap gap-2">
+                  {["X", "Instagram", "LinkedIn", "Facebook"].map((s) => (
+                    <a
+                      key={s}
+                      href={`https://${s === "X" ? "x.com" : s.toLowerCase() + ".com"}/tiakeda_media`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-black uppercase text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-[#b40000] transition-all"
+                    >
+                      {s}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -150,6 +162,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         </div>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

@@ -2,7 +2,7 @@ export type Category =
   | "Actualité"
   | "Opportunités"
   | "Événements"
-  | "Portraits"
+  | "Entrepreneur"
   | "Agenda"
   | "Tech"
   | "Finance"
@@ -47,7 +47,7 @@ export const featuredArticle: Article = {
   title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
   excerpt:
     "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient. Portrait d'un entrepreneur visionnaire qui révolutionne le petit commerce de Bamako à Mopti.",
-  category: "Portraits",
+  category: "Entrepreneur",
   author: "Fatoumata Keita",
   date: "4 avril 2026",
   readTime: "10 min",
@@ -73,7 +73,7 @@ export const articles: Article[] = [
     id: "3",
     title: "Le co-working à Bamako : nouveaux espaces, nouvelles dynamiques",
     excerpt:
-      "La capitale malienne voit éclore une dizaine d'espaces de co-working en moins de deux ans. Un signe fort de la vitalité de l'écosystème entrepreneurial local.",
+      "La capitale malienne voit éclore une dizaine d'espaces de co-working en moins de deux ans.",
     category: "Actualité",
     author: "Fatoumata Keita",
     date: "2 avril 2026",
@@ -85,7 +85,7 @@ export const articles: Article[] = [
     id: "4",
     title: "Exportation de mangues : comment Djénéba a bâti un empire depuis Sikasso",
     excerpt:
-      "Partie de rien avec un camion frigorifique en 2019, Djénéba Sanogo exporte aujourd'hui vers l'Europe et le Golfe. Son secret ? La data et la rigueur.",
+      "Partie de rien avec un camion frigorifique en 2019, Djénéba Sanogo exporte aujourd'hui vers l'Europe et le Golfe.",
     category: "Actualité",
     author: "Salif Kanté",
     date: "1er avril 2026",
@@ -97,7 +97,7 @@ export const articles: Article[] = [
     id: "5",
     title: "Secteur du BTP : les opportunités méconnues de la construction locale",
     excerpt:
-      "Matériaux locaux, urbanisation croissante, projets d'infrastructure : le secteur de la construction offre des niches encore peu exploitées.",
+      "Matériaux locaux, urbanisation croissante : le secteur de la construction offre des niches encore peu exploitées.",
     category: "Actualité",
     author: "Oumar Sissoko",
     date: "31 mars 2026",
@@ -109,7 +109,7 @@ export const articles: Article[] = [
     id: "6",
     title: "Les femmes entrepreneures du Sahel : briser les barrières, créer les opportunités",
     excerpt:
-      "Un rapport de l'UEMOA révèle que les femmes représentent 42% des entrepreneurs de la région. Tiakeda a rencontré celles qui font bouger les lignes.",
+      "Un rapport de l'UEMOA révèle que les femmes représentent 42% des entrepreneurs de la région.",
     category: "Actualité",
     author: "Aminata Coulibaly",
     date: "30 mars 2026",
@@ -125,7 +125,7 @@ export const entrepreneurs: Article[] = [
     title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
     excerpt:
       "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient.",
-    category: "Portraits",
+    category: "Entrepreneur",
     author: "Fatoumata Keita",
     date: "4 avril 2026",
     readTime: "10 min",
@@ -137,7 +137,7 @@ export const entrepreneurs: Article[] = [
     title: "Mariam Diallo : fondatrice de BioMali, la cosmétique naturelle à l'assaut de l'Afrique",
     excerpt:
       "Avec des ingrédients locaux et un e-commerce soigné, Mariam exporte ses produits dans 12 pays africains.",
-    category: "Portraits",
+    category: "Entrepreneur",
     author: "Moussa Diarra",
     date: "28 mars 2026",
     readTime: "8 min",
@@ -148,8 +148,8 @@ export const entrepreneurs: Article[] = [
     id: "p3",
     title: "Cheick Bah : l'ingénieur qui électrifie les villages ruraux avec le solaire",
     excerpt:
-      "Fondateur de SoleilMali, Cheick Bah a équipé plus de 300 villages en énergie solaire. Rencontre avec un entrepreneur à impact.",
-    category: "Portraits",
+      "Fondateur de SoleilMali, Cheick Bah a équipé plus de 300 villages en énergie solaire.",
+    category: "Entrepreneur",
     author: "Salif Kanté",
     date: "25 mars 2026",
     readTime: "9 min",
@@ -160,7 +160,7 @@ export const entrepreneurs: Article[] = [
     id: "p4",
     title: "Fatoumata Traoré : bâtir le Harvard malien, une école à la fois",
     excerpt:
-      "Fondatrice d'EduMali, Fatoumata a créé un réseau de 45 écoles privées abordables dans les zones rurales. Sa vision : l'excellence pour tous.",
+      "Fondatrice d'EduMali, Fatoumata a créé un réseau de 45 écoles privées abordables dans les zones rurales.",
     category: "Success Story",
     author: "Aminata Coulibaly",
     date: "20 mars 2026",
@@ -172,7 +172,7 @@ export const entrepreneurs: Article[] = [
     id: "p5",
     title: "Bakary Koné : le roi de la logistique qui connecte le Mali à l'Afrique de l'Ouest",
     excerpt:
-      "Parti d'un seul camion en 2018, Bakary dirige aujourd'hui KoneTrans, une flotte de 120 véhicules qui sillonnent 8 pays de la sous-région.",
+      "Parti d'un seul camion en 2018, Bakary dirige aujourd'hui KoneTrans, une flotte de 120 véhicules dans 8 pays.",
     category: "Success Story",
     author: "Oumar Sissoko",
     date: "15 mars 2026",
@@ -184,8 +184,8 @@ export const entrepreneurs: Article[] = [
     id: "p6",
     title: "Aissata Maïga : comment elle a transformé le mil en or pour les agricultrices du Sahel",
     excerpt:
-      "Fondatrice de SahelGrain, Aissata a créé une chaîne de valeur complète autour des céréales locales. 2 000 agricultrices bénéficient de son réseau.",
-    category: "Portraits",
+      "Fondatrice de SahelGrain, Aissata a créé une chaîne de valeur complète autour des céréales locales.",
+    category: "Entrepreneur",
     author: "Fatoumata Keita",
     date: "10 mars 2026",
     readTime: "9 min",
@@ -196,7 +196,7 @@ export const entrepreneurs: Article[] = [
     id: "p7",
     title: "Oumar Coulibaly : soigner le Mali à distance grâce à la télémédecine",
     excerpt:
-      "Son application DiagnoMali met en relation patients ruraux et médecins spécialisés en quelques clics. 50 000 consultations réalisées en deux ans.",
+      "Son application DiagnoMali met en relation patients ruraux et médecins spécialisés en quelques clics.",
     category: "Success Story",
     author: "Moussa Diarra",
     date: "5 mars 2026",
@@ -208,7 +208,7 @@ export const entrepreneurs: Article[] = [
     id: "p8",
     title: "Djénéba Sanogo : de Sikasso au monde, l'empire de la mangue malienne",
     excerpt:
-      "Partie de rien avec un camion frigorifique, Djénéba exporte aujourd'hui ses mangues dans 15 pays. Un parcours de détermination et d'innovation.",
+      "Partie de rien avec un camion frigorifique, Djénéba exporte aujourd'hui ses mangues dans 15 pays.",
     category: "Success Story",
     author: "Salif Kanté",
     date: "28 févr. 2026",
@@ -228,7 +228,7 @@ export const opportunities: Opportunity[] = [
     deadline: "30 avril 2026",
     type: "Financement",
     description:
-      "La Fondation Tony Elumelu lance son programme annuel de financement des jeunes entrepreneurs africains. 5 000 $ de seed capital et accompagnement.",
+      "La Fondation Tony Elumelu lance son programme annuel de financement des jeunes entrepreneurs africains. 5 000 $ de seed capital et accompagnement sur 12 mois.",
     amount: "5 000 $",
   },
   {
@@ -337,4 +337,12 @@ export const events: Event[] = [
     description:
       "Le sommet annuel des femmes entrepreneures maliennes. Panels, networking et remise des prix Women Leaders.",
   },
+];
+
+export const socialLinks = [
+  { label: "X (Twitter)", href: "https://x.com/tiakeda_media", short: "X" },
+  { label: "Instagram", href: "https://instagram.com/tiakeda_media", short: "Instagram" },
+  { label: "LinkedIn", href: "https://linkedin.com/company/tiakeda", short: "LinkedIn" },
+  { label: "Facebook", href: "https://facebook.com/tiakeda.media", short: "Facebook" },
+  { label: "WhatsApp", href: "https://wa.me/22300000000", short: "WhatsApp" },
 ];

@@ -4,7 +4,7 @@ const categoryColors: Record<Category, string> = {
   Actualité: "bg-[#b40000] text-white",
   Opportunités: "bg-[#222222] text-white",
   Événements: "bg-[#222222] text-white",
-  Portraits: "bg-[#b40000] text-white",
+  Entrepreneur: "bg-[#b40000] text-white",
   Agenda: "bg-[#222222] text-white",
   Tech: "bg-[#1a2d4a] text-white",
   Finance: "bg-[#2d4a1a] text-white",
