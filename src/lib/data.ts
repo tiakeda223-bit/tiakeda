@@ -2,7 +2,7 @@ export type Category =
   | "Actualité"
   | "Opportunités"
   | "Événements"
-  | "Entrepreneur"
+  | "Portrait"
   | "Agenda"
   | "Tech"
   | "Finance"
@@ -21,6 +21,7 @@ export interface Article {
   featured?: boolean;
   bgColor: string;
   accentColor?: string;
+  image?: string;
 }
 
 export interface Event {
@@ -51,13 +52,14 @@ export const featuredArticle: Article = {
   title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
   excerpt:
     "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient. Portrait d'un entrepreneur visionnaire qui révolutionne le petit commerce de Bamako à Mopti.",
-  category: "Entrepreneur",
+  category: "Portrait",
   author: "Fatoumata Keita",
   date: "4 avril 2026",
   readTime: "10 min",
   slug: "portrait-adama-coulibaly-digitashop",
   featured: true,
   bgColor: "#1a1a1a",
+  image: "https://picsum.photos/seed/tiakeda-hero/1920/1080",
 };
 
 export const articles: Article[] = [
@@ -129,7 +131,7 @@ export const entrepreneurs: Article[] = [
     title: "Adama Coulibaly : l'homme qui veut digitaliser le commerce de détail malien",
     excerpt:
       "CEO de DigitaShop, Adama a quitté un poste confortable à Paris pour rentrer au Mali construire la solution que les boutiquiers attendaient.",
-    category: "Entrepreneur",
+    category: "Portrait",
     author: "Fatoumata Keita",
     date: "4 avril 2026",
     readTime: "10 min",
@@ -141,7 +143,7 @@ export const entrepreneurs: Article[] = [
     title: "Mariam Diallo : fondatrice de BioMali, la cosmétique naturelle à l'assaut de l'Afrique",
     excerpt:
       "Avec des ingrédients locaux et un e-commerce soigné, Mariam exporte ses produits dans 12 pays africains.",
-    category: "Entrepreneur",
+    category: "Portrait",
     author: "Moussa Diarra",
     date: "28 mars 2026",
     readTime: "8 min",
@@ -153,7 +155,7 @@ export const entrepreneurs: Article[] = [
     title: "Cheick Bah : l'ingénieur qui électrifie les villages ruraux avec le solaire",
     excerpt:
       "Fondateur de SoleilMali, Cheick Bah a équipé plus de 300 villages en énergie solaire.",
-    category: "Entrepreneur",
+    category: "Portrait",
     author: "Salif Kanté",
     date: "25 mars 2026",
     readTime: "9 min",
@@ -189,7 +191,7 @@ export const entrepreneurs: Article[] = [
     title: "Aissata Maïga : comment elle a transformé le mil en or pour les agricultrices du Sahel",
     excerpt:
       "Fondatrice de SahelGrain, Aissata a créé une chaîne de valeur complète autour des céréales locales.",
-    category: "Entrepreneur",
+    category: "Portrait",
     author: "Fatoumata Keita",
     date: "10 mars 2026",
     readTime: "9 min",

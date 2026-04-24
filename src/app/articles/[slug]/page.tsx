@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export default function ArticlePage({ params }: { params: { slug: string } }) {
   const article = allArticles.find((a) => a.slug === params.slug) || allArticles[0];
-  const isEntrepreneur = article.category === "Entrepreneur" || article.category === "Success Story";
+  const isEntrepreneur = article.category === "Portrait" || article.category === "Success Story";
   const related = allArticles
     .filter((a) => a.id !== article.id && a.category === article.category)
     .slice(0, 3);

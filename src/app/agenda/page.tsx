@@ -59,20 +59,26 @@ export default function AgendaPage() {
                       <p className="text-sm text-[#b40000] font-bold mt-1">📍 {event.location}</p>
                       <p className="text-sm text-gray-600 mt-2 leading-relaxed">{event.description}</p>
                     </div>
-                    <a
-                      href="#"
-                      className="shrink-0 bg-[#222222] text-white text-xs font-black uppercase px-4 py-2 hover:bg-[#b40000] transition-colors tracking-wide hidden sm:block"
-                    >
-                      Participer
-                    </a>
-                  </div>
-                  <div className="mt-4 sm:hidden">
-                    <a
-                      href="#"
-                      className="inline-block bg-[#222222] text-white text-xs font-black uppercase px-4 py-2 hover:bg-[#b40000] transition-colors tracking-wide"
-                    >
-                      Participer →
-                    </a>
+                    <div className="flex flex-col gap-1.5 items-end shrink-0">
+                      {event.link && (
+                        <a
+                          href={event.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-4 py-2 hover:bg-[#222222] hover:text-white transition-colors whitespace-nowrap"
+                        >
+                          Voir plus d&apos;infos →
+                        </a>
+                      )}
+                      {event.contact && (
+                        <a
+                          href={`mailto:${event.contact}`}
+                          className="text-xs font-bold text-gray-400 hover:text-[#b40000] transition-colors"
+                        >
+                          ✉ {event.contact}
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

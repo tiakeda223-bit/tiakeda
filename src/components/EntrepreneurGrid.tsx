@@ -6,7 +6,7 @@ import type { Article } from "@/lib/data";
 import CategoryBadge from "./CategoryBadge";
 import FadeIn from "./FadeIn";
 
-const FILTERS = ["Tous", "Entrepreneur", "Success Story"] as const;
+const FILTERS = ["Tous", "Portrait", "Success Story"] as const;
 type Filter = (typeof FILTERS)[number];
 
 interface EntrepreneurGridProps {
