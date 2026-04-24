@@ -6,9 +6,11 @@ import Logo from "./Logo";
 import { socialLinks } from "@/lib/data";
 
 const navLinks = [
+  { href: "/actualite", label: "Actualité" },
   { href: "/entrepreneur", label: "Entrepreneur" },
   { href: "/opportunites", label: "Opportunités" },
   { href: "/agenda", label: "Agenda" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {

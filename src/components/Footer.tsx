@@ -6,9 +6,11 @@ const sections = [
   {
     title: "Rubriques",
     links: [
+      { href: "/actualite", label: "Actualité" },
       { href: "/entrepreneur", label: "Entrepreneur" },
       { href: "/opportunites", label: "Opportunités" },
       { href: "/agenda", label: "Agenda" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {
