@@ -4,10 +4,11 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import SectionHeader from "@/components/SectionHeader";
 import EntrepreneurCarousel from "@/components/EntrepreneurCarousel";
+import ArticleCard from "@/components/ArticleCard";
 import Ticker from "@/components/Ticker";
 import FadeIn from "@/components/FadeIn";
 import BackToTop from "@/components/BackToTop";
-import { featuredArticle, entrepreneurs, opportunities, events, socialLinks } from "@/lib/data";
+import { featuredArticle, entrepreneurs, opportunities, events, articles, socialLinks } from "@/lib/data";
 
 const opportunityTypeColors: Record<string, string> = {
   Bourse: "bg-[#f6f4f0] text-[#222222] border border-[#222222]",
@@ -25,58 +26,71 @@ const eventTypeColors: Record<string, string> = {
   Masterclass: "#1a2d4a",
 };
 
-const stats = [
-  { value: "120+", label: "Entrepreneurs profilés" },
-  { value: "48", label: "Opportunités publiées" },
-  { value: "6", label: "Événements / mois" },
-  { value: "12 K", label: "Lecteurs actifs" },
-];
-
 export default function Home() {
   return (
     <>
       <Header />
 
       <main className="flex-1">
-        {/* ── HERO ── */}
+        {/* ── HERO : Entrepreneur à la une ── */}
         <HeroSection article={featuredArticle} label="L'entrepreneur à la une" />
 
         {/* ── TICKER ── */}
         <Ticker items={entrepreneurs.map((e) => ({ title: e.title, slug: e.slug }))} />
 
-        {/* ── STATS BAR ── */}
-        <div className="bg-[#f6f4f0] border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-200">
-              {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className={`py-6 px-6 text-center animate-fadeInUp`}
-                  style={{ animationDelay: `${i * 0.1}s` }}
+        {/* ── BANDEAU RS ── */}
+        <div className="bg-[#222222] border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-4 justify-between">
+            <p className="text-white text-sm font-black uppercase tracking-wide text-center sm:text-left">
+              Suivis par plus de{" "}
+              <span className="text-[#b40000]">10 000 abonnés</span>{" "}
+              sur les réseaux sociaux
+            </p>
+            <div className="flex gap-2 flex-wrap justify-center">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.short}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] font-black uppercase tracking-widest text-white/60 border border-white/20 px-3 py-1.5 hover:bg-[#b40000] hover:border-[#b40000] hover:text-white transition-all"
                 >
-                  <p className="text-3xl font-black text-[#b40000]">{s.value}</p>
-                  <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">
-                    {s.label}
-                  </p>
-                </div>
+                  {s.short}
+                </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* ── OPPORTUNITÉS ── */}
+        {/* ── ACTUALITÉ ── */}
         <section className="border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+            <FadeIn>
+              <SectionHeader title="Actualité" href="/actualite" />
+            </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {articles.slice(0, 4).map((article, i) => (
+                <FadeIn key={article.id} delay={i * 80}>
+                  <ArticleCard article={article} />
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── OPPORTUNITÉS ── */}
+        <section className="bg-[#f6f4f0] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
             <FadeIn>
               <SectionHeader title="Opportunités" href="/opportunites" />
             </FadeIn>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-gray-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-gray-200">
               {opportunities.map((opp, i) => (
-                <FadeIn key={opp.id} delay={i * 80}>
+                <FadeIn key={opp.id} delay={i * 70}>
                   <div
-                    className={`p-6 flex flex-col gap-3 border-b border-r border-gray-100 h-full card-lift ${
+                    className={`p-6 flex flex-col gap-3 border-b border-r border-gray-200 h-full card-lift bg-white group ${
                       i % 2 !== 0 ? "md:border-r-0" : ""
-                    } bg-white group`}
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span
@@ -99,21 +113,52 @@ export default function Home() {
                         {opp.description}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-gray-100">
-                      <p className="text-[10px] text-gray-400 uppercase font-black tracking-widest">
-                        Date limite
-                      </p>
-                      <p className="text-sm font-black text-[#b40000] mt-0.5">{opp.deadline}</p>
+                    <div className="pt-3 border-t border-gray-100 flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] text-gray-400 uppercase font-black tracking-widest">
+                          Date limite
+                        </p>
+                        <p className="text-sm font-black text-[#b40000] mt-0.5">{opp.deadline}</p>
+                      </div>
+                      {/* Voir plus d'infos */}
+                      <div className="flex flex-col gap-1.5 items-end shrink-0">
+                        {opp.link && (
+                          <a
+                            href={opp.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[10px] font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-3 py-1.5 hover:bg-[#222222] hover:text-white transition-colors whitespace-nowrap"
+                          >
+                            Voir plus d&apos;infos →
+                          </a>
+                        )}
+                        {opp.contact && (
+                          <a
+                            href={`mailto:${opp.contact}`}
+                            className="text-[10px] font-bold text-gray-400 hover:text-[#b40000] transition-colors"
+                          >
+                            ✉ {opp.contact}
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </FadeIn>
               ))}
             </div>
+            <div className="mt-6 text-center">
+              <Link
+                href="/opportunites"
+                className="inline-block bg-[#222222] text-white text-xs font-black uppercase tracking-widest px-8 py-3 hover:bg-[#b40000] transition-colors"
+              >
+                Toutes les opportunités →
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* ── AGENDA ── */}
-        <section className="bg-[#f6f4f0] border-b border-gray-200">
+        <section className="border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
             <FadeIn>
               <SectionHeader title="Agenda" href="/agenda" />
@@ -143,6 +188,27 @@ export default function Home() {
                         <p className="text-xs text-gray-500 mt-2 leading-relaxed line-clamp-3 flex-1">
                           {event.description}
                         </p>
+                        {/* Voir plus d'infos */}
+                        <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-1.5">
+                          {event.link && (
+                            <a
+                              href={event.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[10px] font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-3 py-1.5 hover:bg-[#222222] hover:text-white transition-colors text-center"
+                            >
+                              Voir plus d&apos;infos →
+                            </a>
+                          )}
+                          {event.contact && (
+                            <a
+                              href={`mailto:${event.contact}`}
+                              className="text-[10px] font-bold text-gray-400 hover:text-[#b40000] transition-colors text-center"
+                            >
+                              ✉ {event.contact}
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </FadeIn>
@@ -161,7 +227,7 @@ export default function Home() {
         </section>
 
         {/* ── CAROUSEL ENTREPRENEURS ── */}
-        <section className="border-b border-gray-100">
+        <section className="bg-[#f6f4f0] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
             <FadeIn>
               <SectionHeader title="Entrepreneurs" href="/entrepreneur" viewAllLabel="Voir tous →" />

@@ -30,6 +30,8 @@ export interface Event {
   location: string;
   type: string;
   description: string;
+  link?: string;
+  contact?: string;
 }
 
 export interface Opportunity {
@@ -40,6 +42,8 @@ export interface Opportunity {
   type: "Bourse" | "Financement" | "Appel à candidatures" | "Programme" | "Concours";
   description: string;
   amount?: string;
+  link?: string;
+  contact?: string;
 }
 
 export const featuredArticle: Article = {
@@ -230,6 +234,8 @@ export const opportunities: Opportunity[] = [
     description:
       "La Fondation Tony Elumelu lance son programme annuel de financement des jeunes entrepreneurs africains. 5 000 $ de seed capital et accompagnement sur 12 mois.",
     amount: "5 000 $",
+    link: "https://tefconnect.com",
+    contact: "apply@tonyelumelufoundation.org",
   },
   {
     id: "o2",
@@ -239,6 +245,8 @@ export const opportunities: Opportunity[] = [
     type: "Programme",
     description:
       "Programme d'accélération pour startups maliennes dans les secteurs de l'agriculture, de l'énergie et de la santé. 6 mois d'accompagnement intensif.",
+    link: "https://www.afd.fr",
+    contact: "sahel-innovation@afd.fr",
   },
   {
     id: "o3",
@@ -249,6 +257,8 @@ export const opportunities: Opportunity[] = [
     description:
       "La BOAD lance une bourse destinée aux femmes entrepreneures de l'espace UEMOA. Financement jusqu'à 15 millions FCFA.",
     amount: "15 M FCFA",
+    link: "https://www.boad.org",
+    contact: "info@boad.org",
   },
   {
     id: "o4",
@@ -259,6 +269,7 @@ export const opportunities: Opportunity[] = [
     description:
       "Concours national de l'innovation numérique pour les startups tech maliennes. Prix en cash et intégration dans le programme d'incubation national.",
     amount: "10 M FCFA",
+    contact: "idea@economie-numerique.ml",
   },
   {
     id: "o5",
@@ -269,6 +280,7 @@ export const opportunities: Opportunity[] = [
     description:
       "Le FAPE lance un appel à projets pour des PME maliennes dans les secteurs productifs. Financements de 2 à 50 millions FCFA disponibles.",
     amount: "2 – 50 M FCFA",
+    contact: "contact@fape.ml",
   },
   {
     id: "o6",
@@ -279,6 +291,8 @@ export const opportunities: Opportunity[] = [
     description:
       "Subventions et accompagnement pour les entreprises qui créent des emplois dignes pour les jeunes maliens de moins de 35 ans.",
     amount: "25 M FCFA",
+    link: "https://mastercardfdn.org",
+    contact: "mali@mastercardfdn.org",
   },
 ];
 
@@ -291,6 +305,8 @@ export const events: Event[] = [
     type: "Conférence",
     description:
       "La grande semaine de l'écosystème startup malien. Pitchs, masterclasses, networking et exposition des innovations locales.",
+    link: "https://bamakostartupweek.com",
+    contact: "info@bamakostartupweek.com",
   },
   {
     id: "e2",
@@ -300,6 +316,7 @@ export const events: Event[] = [
     type: "Forum",
     description:
       "Rencontre entre entrepreneurs maliens et investisseurs nationaux et internationaux. 500 participants attendus.",
+    contact: "forum-invest@mali.ml",
   },
   {
     id: "e3",
@@ -309,6 +326,8 @@ export const events: Event[] = [
     type: "Atelier",
     description:
       "Comment attirer des financements à impact ? Comprendre les critères ESG et adapter sa stratégie de levée de fonds.",
+    link: "https://orangedigitalcenters.com/mali",
+    contact: "odc.bamako@orange.com",
   },
   {
     id: "e4",
@@ -318,6 +337,7 @@ export const events: Event[] = [
     type: "Salon",
     description:
       "Le plus grand salon dédié à l'agribusiness malien. Exposition, networking et conférences sur les innovations agricoles.",
+    contact: "agribusiness@sikasso-expo.ml",
   },
   {
     id: "e5",
@@ -327,6 +347,7 @@ export const events: Event[] = [
     type: "Masterclass",
     description:
       "Apprenez à pitcher votre startup devant des investisseurs. Coaches expérimentés et session de pitching en conditions réelles.",
+    contact: "hubkati@mali.ml",
   },
   {
     id: "e6",
@@ -336,6 +357,7 @@ export const events: Event[] = [
     type: "Conférence",
     description:
       "Le sommet annuel des femmes entrepreneures maliennes. Panels, networking et remise des prix Women Leaders.",
+    contact: "womensummit@tiakeda.ml",
   },
 ];
 
