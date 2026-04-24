@@ -195,8 +195,8 @@ export default function ContactPage() {
                   Délai de réponse
                 </p>
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  La rédaction répond dans un délai de 48 à 72 heures ouvrées. Pour les urgences
-                  éditoriales, privilégiez WhatsApp.
+                  La rédaction répond dans un délai de 48 à 72 heures ouvrées. Pour les partenariats,
+                  contactez directement partenariat@tiakeda.ml.
                 </p>
               </div>
             </div>

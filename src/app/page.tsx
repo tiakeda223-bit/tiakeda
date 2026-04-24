@@ -8,23 +8,9 @@ import ArticleCard from "@/components/ArticleCard";
 import Ticker from "@/components/Ticker";
 import FadeIn from "@/components/FadeIn";
 import BackToTop from "@/components/BackToTop";
+import HomepageOpportunities from "@/components/HomepageOpportunities";
+import HomepageAgenda from "@/components/HomepageAgenda";
 import { featuredArticle, entrepreneurs, opportunities, events, articles, socialLinks } from "@/lib/data";
-
-const opportunityTypeColors: Record<string, string> = {
-  Bourse: "bg-[#f6f4f0] text-[#222222] border border-[#222222]",
-  Financement: "bg-[#b40000] text-white",
-  "Appel à candidatures": "bg-[#222222] text-white",
-  Programme: "bg-[#1a3a1a] text-white",
-  Concours: "bg-[#b40000] text-white",
-};
-
-const eventTypeColors: Record<string, string> = {
-  Conférence: "#b40000",
-  Forum: "#222222",
-  Atelier: "#1a3a1a",
-  Salon: "#2d1a4a",
-  Masterclass: "#1a2d4a",
-};
 
 export default function Home() {
   return (
@@ -84,68 +70,7 @@ export default function Home() {
             <FadeIn>
               <SectionHeader title="Opportunités" href="/opportunites" />
             </FadeIn>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-gray-200">
-              {opportunities.map((opp, i) => (
-                <FadeIn key={opp.id} delay={i * 70}>
-                  <div
-                    className={`p-6 flex flex-col gap-3 border-b border-r border-gray-200 h-full card-lift bg-white group ${
-                      i % 2 !== 0 ? "md:border-r-0" : ""
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <span
-                        className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 shrink-0 ${opportunityTypeColors[opp.type]}`}
-                      >
-                        {opp.type}
-                      </span>
-                      {opp.amount && (
-                        <span className="text-sm font-black text-[#b40000] shrink-0">
-                          {opp.amount}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-black text-[#222222] text-base leading-snug group-hover:text-[#b40000] transition-colors">
-                        {opp.title}
-                      </h3>
-                      <p className="text-xs font-bold text-gray-400 mt-1">{opp.organization}</p>
-                      <p className="text-sm text-gray-600 mt-2 leading-relaxed line-clamp-2">
-                        {opp.description}
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-gray-100 flex items-end justify-between gap-4">
-                      <div>
-                        <p className="text-[10px] text-gray-400 uppercase font-black tracking-widest">
-                          Date limite
-                        </p>
-                        <p className="text-sm font-black text-[#b40000] mt-0.5">{opp.deadline}</p>
-                      </div>
-                      {/* Voir plus d'infos */}
-                      <div className="flex flex-col gap-1.5 items-end shrink-0">
-                        {opp.link && (
-                          <a
-                            href={opp.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[10px] font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-3 py-1.5 hover:bg-[#222222] hover:text-white transition-colors whitespace-nowrap"
-                          >
-                            Voir plus d&apos;infos →
-                          </a>
-                        )}
-                        {opp.contact && (
-                          <a
-                            href={`mailto:${opp.contact}`}
-                            className="text-[10px] font-bold text-gray-400 hover:text-[#b40000] transition-colors"
-                          >
-                            ✉ {opp.contact}
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
+            <HomepageOpportunities opportunities={opportunities} />
             <div className="mt-6 text-center">
               <Link
                 href="/opportunites"
@@ -163,58 +88,7 @@ export default function Home() {
             <FadeIn>
               <SectionHeader title="Agenda" href="/agenda" />
             </FadeIn>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {events.map((event, i) => {
-                const bg = eventTypeColors[event.type] ?? "#222222";
-                return (
-                  <FadeIn key={event.id} delay={i * 70}>
-                    <div className="bg-white border border-gray-100 overflow-hidden group card-lift h-full flex flex-col">
-                      <div
-                        className="px-4 py-3 flex items-center justify-between"
-                        style={{ backgroundColor: bg }}
-                      >
-                        <span className="text-white text-[10px] font-black uppercase tracking-widest">
-                          {event.type}
-                        </span>
-                        <span className="text-white/70 text-[10px] font-bold">{event.date}</span>
-                      </div>
-                      <div className="p-4 flex-1 flex flex-col">
-                        <h3 className="font-black text-[#222222] text-sm leading-snug group-hover:text-[#b40000] transition-colors line-clamp-2">
-                          {event.title}
-                        </h3>
-                        <p className="text-xs font-bold mt-2" style={{ color: bg }}>
-                          📍 {event.location}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-2 leading-relaxed line-clamp-3 flex-1">
-                          {event.description}
-                        </p>
-                        {/* Voir plus d'infos */}
-                        <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-1.5">
-                          {event.link && (
-                            <a
-                              href={event.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[10px] font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-3 py-1.5 hover:bg-[#222222] hover:text-white transition-colors text-center"
-                            >
-                              Voir plus d&apos;infos →
-                            </a>
-                          )}
-                          {event.contact && (
-                            <a
-                              href={`mailto:${event.contact}`}
-                              className="text-[10px] font-bold text-gray-400 hover:text-[#b40000] transition-colors text-center"
-                            >
-                              ✉ {event.contact}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </FadeIn>
-                );
-              })}
-            </div>
+            <HomepageAgenda events={events} />
             <div className="mt-8 text-center">
               <Link
                 href="/agenda"
@@ -251,7 +125,7 @@ export default function Home() {
                 d&apos;entrepreneurs, opportunités et événements de l&apos;écosystème malien.
               </p>
             </div>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap justify-center gap-3 mb-6">
               {socialLinks.map((s) => (
                 <a
                   key={s.short}
@@ -264,6 +138,14 @@ export default function Home() {
                   <span className="group-hover:translate-x-0.5 transition-transform inline-block">→</span>
                 </a>
               ))}
+            </div>
+            <div className="text-center">
+              <Link
+                href="/communaute"
+                className="inline-block bg-white text-[#b40000] font-black uppercase text-xs tracking-widest px-8 py-3.5 hover:bg-[#222222] hover:text-white transition-colors"
+              >
+                Rejoindre la newsletter →
+              </Link>
             </div>
           </div>
         </section>

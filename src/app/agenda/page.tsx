@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import EventsList from "@/components/EventsList";
 import { events } from "@/lib/data";
 
 export const metadata = {
@@ -25,65 +27,7 @@ export default function AgendaPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-          <div className="space-y-0">
-            {events.map((event, i) => (
-              <div
-                key={event.id}
-                className={`flex flex-col sm:flex-row gap-0 border border-gray-100 mb-4 overflow-hidden hover:border-[#b40000] transition-colors group`}
-              >
-                {/* Date block */}
-                <div
-                  className={`sm:w-32 flex-shrink-0 flex flex-col items-center justify-center py-5 px-4 ${i % 2 === 0 ? "bg-[#222222]" : "bg-[#b40000]"}`}
-                >
-                  <span className="text-white/70 text-xs font-bold uppercase tracking-widest">
-                    {event.date.split(" ")[0]}
-                  </span>
-                  <span className="text-white font-black text-2xl leading-tight">
-                    {event.date.split(" ")[2] || event.date.split(" ")[1]}
-                  </span>
-                  <span className="text-white/70 text-xs font-bold">
-                    {event.date.split(" ")[3] || event.date.split(" ")[2]}
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="flex-1 p-5 bg-white">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="inline-block text-xs font-black uppercase tracking-widest px-2 py-0.5 bg-[#f6f4f0] text-[#222222] border border-gray-200 mb-2">
-                        {event.type}
-                      </span>
-                      <h3 className="font-black text-[#222222] text-lg leading-snug group-hover:text-[#b40000] transition-colors">
-                        {event.title}
-                      </h3>
-                      <p className="text-sm text-[#b40000] font-bold mt-1">📍 {event.location}</p>
-                      <p className="text-sm text-gray-600 mt-2 leading-relaxed">{event.description}</p>
-                    </div>
-                    <div className="flex flex-col gap-1.5 items-end shrink-0">
-                      {event.link && (
-                        <a
-                          href={event.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-black uppercase tracking-widest text-[#222222] border border-[#222222] px-4 py-2 hover:bg-[#222222] hover:text-white transition-colors whitespace-nowrap"
-                        >
-                          Voir plus d&apos;infos →
-                        </a>
-                      )}
-                      {event.contact && (
-                        <a
-                          href={`mailto:${event.contact}`}
-                          className="text-xs font-bold text-gray-400 hover:text-[#b40000] transition-colors"
-                        >
-                          ✉ {event.contact}
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <EventsList events={events} />
 
           {/* Submit event CTA */}
           <div className="mt-10 bg-[#f6f4f0] p-8 text-center">
@@ -103,6 +47,7 @@ export default function AgendaPage() {
         </div>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

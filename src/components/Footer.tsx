@@ -17,6 +17,7 @@ const sections = [
     title: "À propos",
     links: [
       { href: "/about", label: "Qui sommes-nous" },
+      { href: "/communaute", label: "Rejoindre la communauté" },
       { href: "/contact", label: "Contact" },
       { href: "/partenaires", label: "Partenaires" },
     ],

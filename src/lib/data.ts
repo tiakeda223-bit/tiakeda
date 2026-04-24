@@ -364,9 +364,8 @@ export const events: Event[] = [
 ];
 
 export const socialLinks = [
-  { label: "X (Twitter)", href: "https://x.com/tiakeda_media", short: "X" },
-  { label: "Instagram", href: "https://instagram.com/tiakeda_media", short: "Instagram" },
-  { label: "LinkedIn", href: "https://linkedin.com/company/tiakeda", short: "LinkedIn" },
+  { label: "YouTube", href: "https://youtube.com/@tiakeda_media", short: "YouTube" },
+  { label: "TikTok", href: "https://tiktok.com/@tiakeda_media", short: "TikTok" },
   { label: "Facebook", href: "https://facebook.com/tiakeda.media", short: "Facebook" },
-  { label: "WhatsApp", href: "https://wa.me/22300000000", short: "WhatsApp" },
+  { label: "LinkedIn", href: "https://linkedin.com/company/tiakeda", short: "LinkedIn" },
 ];
